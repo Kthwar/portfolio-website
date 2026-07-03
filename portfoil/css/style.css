@@ -1,0 +1,121 @@
+/* style.css */
+
+/* 
+  =============================================================================
+  --- THE CONFIGURATION REGISTER (:root) ---
+  The :root selector behaves like a global declaration block. 
+  Any variable defined here acts as a constant/macro that can be referenced 
+  by any element across your entire website.
+  =============================================================================
+*/
+:root {
+  /* 
+    --THEME-HUE acts as your primary base pointer for background colors.
+    It takes a value from 0 to 360 representing the degrees on the HSL color wheel.
+    0 targets a deep red tint, 120 targets terminal green, 240 a shade of pure looking blue 
+    (think of the visible EM spectrum as a wheel)
+  */
+  --THEME-HUE: 280; 
+
+  /* 
+    --ACCENT-HUE calculates your clashing/contrasting text color.
+    it's self explanatory, but it adds degrees of rotation to your original HUE
+    parametrize to your own accord!
+  */
+  --ACCENT-HUE: calc(var(--THEME-HUE) + 120); 
+
+  /* 
+    BASE BACKGROUNDS (Driven by the purple --THEME-HUE)
+    Syntax format: hsl(Hue, Saturation%, Lightness%)
+    
+    --bg-main: The primary window background. 
+               We set Lightness extremely low (7%) to make it a deep dark gray-purple.
+    --bg-card: The block containers. 
+               We bump Lightness slightly to 11% so cards visually pop off the main background.
+    --border-color: The container dividers. 
+                    Set to 18% lightness to create a visible outline.
+  */
+  --bg-main: hsl(var(--THEME-HUE), 25%, 7%);
+  --bg-card: hsl(var(--THEME-HUE), 20%, 11%);
+  --border-color: hsl(var(--THEME-HUE), 15%, 18%);
+
+  /* 
+    UI TEXT ACCENTS (Driven entirely by the clashing --ACCENT-HUE)
+    
+    --accent-bright: The aggressive contrasting color used for headers and links (65% lightness).
+    --accent-hover:  The state change color when hovering (55% lightness—dimmer/richer).
+    Both keep Saturation locked at 100% to remain highly vivid.
+  */
+  --accent-bright: hsl(var(--ACCENT-HUE), 100%, 65%);
+  --accent-hover:  hsl(var(--ACCENT-HUE), 100%, 55%);
+  
+  /* 
+    STATIC TEXT COLORS
+    Standard flat hex values. We use off-whites and muted grays for normal body text
+    so they don't clash with your custom accent system and remain highly readable.
+  */
+  --text-main: #c9d1d9;
+  --text-muted: #8b949e;
+}
+
+/* 
+  =============================================================================
+  --- THE APPLICATION LOGIC ---
+  This section maps your global configuration variables onto actual HTML tags.
+  =============================================================================
+*/
+
+body {
+  background-color: var(--bg-main); /* Draws the overall viewport background color */
+  color: var(--text-main);           /* Sets the default color for standard paragraph text */
+  font-family: monospace;            /* Enforces your terminal/programming text layout */
+  padding: 40px;                     /* Acts as a screen margin buffer around your site content */
+  max-width: 800px;                  /* Prevents content from stretching infinitely horizontally */
+  margin: 0 auto;                    /* Centers the 800px workspace container inside your screen */
+}
+
+h1 { 
+  color: var(--accent-bright);                 /* Paints your main page title in the clashing neon color */
+  border-bottom: 1px solid var(--border-color); /* Underlines the main title with your theme's dark border border */
+  padding-bottom: 10px;                         /* Adds space between your title text and its underline border */
+}
+
+h2 { 
+  color: var(--accent-bright); /* Paints card subsection titles in the clashing neon color */
+  margin-top: 0;               /* Zeroes out browser default margins to align cleanly with card padding */
+}
+
+.section-card {
+  margin-top: 30px;              /* Pushes sequential content blocks down so they don't stack closely */
+  border: 1px solid var(--border-color); /* Draws a subtle bounding box perimeter around each dashboard module */
+  background: var(--bg-card);     /* Changes the card's local block background to separate it from body */
+  border-radius: 6px;            /* Rounds off the container edges slightly for a clean finish */
+  padding: 20px;                 /* Creates an internal safe-zone inside the box so text won't touch borders */
+}
+
+/* 
+  HYPERLINK STATES (Standard anchor tags)
+*/
+a {
+  color: var(--accent-bright); /* Sets clickable text strings to your bright contrasting accent hue */
+  text-decoration: none;       /* Strips away the ugly default browser underline line */
+  font-weight: bold;           /* Thickens characters to draw user interaction focus */
+}
+
+a:hover {
+  color: var(--accent-hover);      /* Swaps to the alternate hue pointer when mouse coordinates enter bounding box */
+  text-decoration: underline;    /* Dynamically injects an underline to provide active user feedback */
+}
+
+/* 
+  HELPER CLASSES (Utility styles used selectively on specific components)
+*/
+.meta-text {
+  color: var(--text-muted); /* Used for smaller secondary description notes */
+  font-size: 0.9em;          /* Shrinks font geometry to 90% of standard body sizing */
+}
+
+.back-link {
+  display: inline-block; /* Alters the element engine layout so it respects vertical margins correctly */
+  margin-bottom: 20px;   /* Pushes content elements below it down to clear visual overhead spacing */
+}
